@@ -11,10 +11,10 @@
 **JUNO Cosmic Muon Analysis** è l'evoluzione finale e ottimizzata dei progetti di analisi dati sviluppati per il mio lavoro di tesi triennale in Fisica. Questo applicativo C++/ROOT supporta l'analisi di **più file ROOT contemporaneamente**, garantendo un'elaborazione efficiente e la generazione automatica di plot organizzati in apposite directory.
 
 <p align="center">
-  <img src="images/Muon_Rate_vs_Run.png" alt="Rate dei muoni cosmici per Run" width="48%" />
-  <img src="images/Muon_Rate_edge_cut_vs_Run.png" alt="Rate dei muoni cosmici per Run dopo taglio di bordo" width="48%" />
+  <img src="images/Total_PeSum_overlap_log_divided_track_plot/total_PeSum_log_divided_RUN4049.png" alt="Spettro di carica totale suddiviso per molteplicità di tracce muoniche (RUN4049)" width="48%" />
+  <img src="images/Polar_vs_Azimuthal_Angle_plot/Polar_vs_Azimuthal_Angle_RUN4049.png" alt="Mappa 2D angolo polare vs azimutale dei muoni cosmici (RUN4049)" width="48%" />
 </p>
-<p align="center"><i>Andamento del rate medio di muoni cosmici per Run prima (sinistra) e dopo il taglio geometrico di bordo (destra).</i></p>
+<p align="center"><i>RUN4049: spettro di carica totale (p.e.) scomposto per molteplicità di tracce muoniche — singoli e bundle fino a &gt;5 tracce (sinistra) — e distribuzione angolare 2D cos(&theta;) vs &phi; che riflette il profilo della roccia sovrastante il rivelatore (destra).</i></p>
 
 ## 📖 Contesto del Lavoro di Tesi
 
@@ -111,10 +111,10 @@ Un focus centrale di questo codice è stato l'incrocio dei dati provenienti da d
 **JUNO Cosmic Muon Analysis** is the final, optimized iteration of the data analysis tools developed for my Bachelor's Thesis in Physics. This C++/ROOT application processes **multiple ROOT files simultaneously**, ensuring efficient data analysis and automatic generation of structured plots.
 
 <p align="center">
-  <img src="images/Muon_Rate_vs_Run.png" alt="Cosmic muon rate vs Run" width="48%" />
-  <img src="images/Muon_Rate_edge_cut_vs_Run.png" alt="Cosmic muon rate vs Run after edge cut" width="48%" />
+  <img src="images/Total_PeSum_overlap_log_divided_track_plot/total_PeSum_log_divided_RUN4049.png" alt="Total charge spectrum decomposed by muon track multiplicity (RUN4049)" width="48%" />
+  <img src="images/Polar_vs_Azimuthal_Angle_plot/Polar_vs_Azimuthal_Angle_RUN4049.png" alt="2D polar vs azimuthal arrival direction map of cosmic muons (RUN4049)" width="48%" />
 </p>
-<p align="center"><i>Mean cosmic muon rate across successive runs before (left) and after applying the geometric boundary veto cut (right).</i></p>
+<p align="center"><i>RUN4049: total charge spectrum (p.e.) decomposed by muon track multiplicity — single muons and bundles up to &gt;5 tracks (left) — and 2D angular distribution cos(&theta;) vs &phi; reflecting the rock overburden profile above the detector (right).</i></p>
 
 ## 📖 Thesis Context
 
