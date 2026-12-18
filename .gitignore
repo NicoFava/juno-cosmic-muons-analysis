@@ -1,7 +1,8 @@
 # Prerequisites
 *.d
 
-# Compiled Object files
+# Compiled Object files & build directory
+obj/
 *.slo
 *.lo
 *.o
@@ -11,25 +12,28 @@
 *.gch
 *.pch
 
-# Compiled Dynamic libraries
+# Compiled Dynamic & Static libraries
 *.so
 *.dylib
 *.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
 *.lai
 *.la
 *.a
 *.lib
 
 # Executables
+main
 *.exe
 *.out
 *.app
 
-# ignore root files
+# ROOT datasets & generated runtime logs/dumps
 *.root
+output.txt
+error&info.txt
+RUN*.txt
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db

@@ -8,13 +8,19 @@
 <a id="it"></a>
 # 🌌 JUNO Cosmic Muon Analysis
 
-**JUNO Cosmic Muon Analysis** è l'evoluzione finale e ottimizzata dei progetti di analisi dati sviluppati per il mio lavoro di tesi triennale in Fisica (precedentemente *Tesi_V0* e *Tesi_V1*). Questo applicativo C++/ROOT supporta l'analisi di **più file ROOT contemporaneamente**, garantendo un'elaborazione efficiente e la generazione automatica di plot organizzati in apposite directory.
+**JUNO Cosmic Muon Analysis** è l'evoluzione finale e ottimizzata dei progetti di analisi dati sviluppati per il mio lavoro di tesi triennale in Fisica. Questo applicativo C++/ROOT supporta l'analisi di **più file ROOT contemporaneamente**, garantendo un'elaborazione efficiente e la generazione automatica di plot organizzati in apposite directory.
+
+<p align="center">
+  <img src="images/Muon_Rate_vs_Run.png" alt="Rate dei muoni cosmici per Run" width="48%" />
+  <img src="images/Muon_Rate_edge_cut_vs_Run.png" alt="Rate dei muoni cosmici per Run dopo taglio di bordo" width="48%" />
+</p>
+<p align="center"><i>Andamento del rate medio di muoni cosmici per Run prima (sinistra) e dopo il taglio geometrico di bordo (destra).</i></p>
 
 ## 📖 Contesto del Lavoro di Tesi
 
-L'esperimento **JUNO (Jiangmen Underground Neutrino Observatory)** è un sofisticato rivelatore sotterraneo situato in Cina, progettato principalmente per determinare la gerarchia di massa dei neutrini. Per poter misurare con estrema precisione il segnale neutrinico, è essenziale minimizzare il fondo (background). Una delle principali fonti di rumore è dovuta agli isotopi radioattivi cosmogenici, prodotti dal passaggio dei **muoni cosmici** all'interno del rivelatore. Per questo motivo, una ricostruzione e classificazione accurata delle tracce muoniniche è vitale per le strategie di veto.
+L'esperimento **JUNO (Jiangmen Underground Neutrino Observatory)** è un sofisticato rivelatore sotterraneo situato in Cina, progettato principalmente per determinare la gerarchia di massa dei neutrini. Per poter misurare con estrema precisione il segnale neutrinico, è essenziale minimizzare il fondo (background). Una delle principali fonti di rumore è dovuta agli isotopi radioattivi cosmogenici, prodotti dal passaggio dei **muoni cosmici** all'interno del rivelatore. Per questo motivo, una ricostruzione e classificazione accurata delle tracce muoniche è vitale per le strategie di veto.
 
-Attualmente, JUNO si trova nella **fase di riempimento** del *Central Detector* (CD) con lo scintillatore liquido. Già in questa fase è possibile caratterizzare il flusso di muoni sfruttando l'abbondante produzione di luce Cherenkov. 
+Durante la **fase di riempimento** del *Central Detector* (CD) con lo scintillatore liquido è già possibile caratterizzare il flusso di muoni sfruttando l'abbondante produzione di luce Cherenkov.
 Questo progetto software è stato sviluppato per analizzare i dati reali provenienti dai primi mesi di presa dati in fase di riempimento. Si occupa di calcolare rate, distribuzioni spaziali ed energetiche, di gestire le molteplicità dei muoni (eventi singoli vs bundle) e di confrontare le efficienze di classificazione tra diversi sottosistemi (es. Water Pool e Central Detector).
 
 ---
@@ -27,7 +33,7 @@ Il programma analizza i dataset e sintetizza i risultati in alcuni file di testo
 Contiene la sintesi dei risultati principali per ogni RUN analizzata:
 * **Check di caricamento**: Numero di file analizzati, eventi contenuti per run ed eventuali segnalazioni di assenza del tree `MuonEvents`.
 * **Timestamp e Tempo di Presa Dati**: Data/ora di inizio RUN (lette da `BiPo_rate_byfile.txt`) e tempo totale t misurato in secondi.
-* **Analisi Temporale (<$\Delta t$>)**: Tempo medio tra un evento e il successivo. Qualora si verifichi un $\Delta t$ negativo (errore di acquisizione/timestamp), l'intervallo viene ignorato e segnalato per evitare distorsioni.
+* **Analisi Temporale ($\langle\Delta t\rangle$)**: Tempo medio tra un evento e il successivo. Qualora si verifichi un $\Delta t$ negativo (errore di acquisizione/timestamp), l'intervallo viene ignorato e segnalato per evitare distorsioni.
 * **Calcolo del Rate**: Frequenza dei muoni in Hz. Viene calcolato sia sugli **eventi univoci** (singolo `EventID`, trattando i bundle come un'unica traccia), sia sulla totalità dei muoni registrati (includendo la molteplicità).
 * **Muoni Singoli e Bundle**: Conteggio e percentuale degli eventi multipli (più tracce per un singolo `EventID`). *Nota: in assenza di `TrackID` valido, le grandezze legate ai bundle vengono omesse.*
 * **Distanza dall'Origine e Tagli di Bordo**: Calcolo della distanza minima tra il centro del rivelatore e la traiettoria del muone (retta interpolata tra `entry_point` e `exit_point`). Gli eventi troppo periferici vengono contati come *eventi di bordo* e viene calcolato il **Rate dopo il taglio**.
@@ -86,10 +92,9 @@ Un focus centrale di questo codice è stato l'incrocio dei dati provenienti da d
 ---
 
 ## 🔮 Sviluppi Futuri
-1. **Barre di errore**: Integrare il calcolo formale delle incertezze statistiche nei grafici dei rate.
-2. **Interpretazione Fisica**: Estrarre distribuzioni più complesse per comprendere la "coda" anomala di carica.
-3. **Gestione Output**: Rendere l'esportazione di testo e immagini ancora più modulare, instradando i grafici delle RUN modificate in sub-directory dedicate per non confonderle con l'analisi standard.
-4. **Ottimizzazione del Merging**: Raffinare l'algoritmo di matching temporale WP/CD oltre alla RUN 4049, generalizzando il taglio energetico e spaziale.
+1. **Interpretazione Fisica**: Estrarre distribuzioni più complesse per comprendere la "coda" anomala di carica.
+2. **Gestione Output**: Rendere l'esportazione di testo e immagini ancora più modulare, instradando i grafici delle RUN modificate in sub-directory dedicate per non confonderle con l'analisi standard.
+3. **Ottimizzazione del Merging**: Raffinare l'algoritmo di matching temporale WP/CD oltre alla RUN 4049, generalizzando il taglio energetico e spaziale.
 
 ---
 
@@ -103,13 +108,19 @@ Un focus centrale di questo codice è stato l'incrocio dei dati provenienti da d
 <a id="en"></a>
 # 🌌 JUNO Cosmic Muon Analysis
 
-**JUNO Cosmic Muon Analysis** is the final, optimized iteration of the data analysis tools developed for my Bachelor's Thesis in Physics (formerly *Tesi_V0* and *Tesi_V1*). This C++/ROOT application processes **multiple ROOT files simultaneously**, ensuring efficient data analysis and automatic generation of structured plots.
+**JUNO Cosmic Muon Analysis** is the final, optimized iteration of the data analysis tools developed for my Bachelor's Thesis in Physics. This C++/ROOT application processes **multiple ROOT files simultaneously**, ensuring efficient data analysis and automatic generation of structured plots.
+
+<p align="center">
+  <img src="images/Muon_Rate_vs_Run.png" alt="Cosmic muon rate vs Run" width="48%" />
+  <img src="images/Muon_Rate_edge_cut_vs_Run.png" alt="Cosmic muon rate vs Run after edge cut" width="48%" />
+</p>
+<p align="center"><i>Mean cosmic muon rate across successive runs before (left) and after applying the geometric boundary veto cut (right).</i></p>
 
 ## 📖 Thesis Context
 
 The **JUNO (Jiangmen Underground Neutrino Observatory)** experiment is a cutting-edge underground neutrino detector in China, primarily designed to resolve the Neutrino Mass Ordering. To achieve extremely precise neutrino signal measurements, background mitigation is strictly required. One of the most significant backgrounds comes from cosmogenic radioactive isotopes, which are generated when **cosmic muons** traverse the liquid scintillator. Therefore, accurately reconstructing and classifying muon tracks is vital for implementing effective veto strategies.
 
-Currently, the detector is undergoing the **filling phase** of its Central Detector (CD) with liquid scintillator. During this phase, it is already possible to characterize the cosmic muon flux by exploiting the abundant Cherenkov light produced. 
+During the **filling phase** of its Central Detector (CD) with liquid scintillator, it is already possible to characterize the cosmic muon flux by exploiting the abundant Cherenkov light produced.
 This software project analyzes real data from the very first months of the filling phase. It computes event rates, spatial/angular tracking, energy distributions, evaluates muon multiplicity (single vs. bundle events), and compares classification efficiencies across different detector subsystems (e.g., Water Pool vs. Central Detector).
 
 ---
@@ -122,7 +133,7 @@ The software processes the input datasets and summarizes the outputs into text l
 Contains the core analytical results for each analyzed RUN:
 * **Initialization Check**: Total loaded files, events per RUN, and warnings if the `MuonEvents` tree is missing or empty.
 * **Timestamp & Uptime**: Start date and time (read from `BiPo_rate_byfile.txt`) and total RUN duration t in seconds.
-* **Timing Analysis (<$\Delta t$>)**: Average time difference between consecutive events. If a negative time delta is detected (likely a timestamp sync error), the interval is skipped and logged to prevent statistical biases.
+* **Timing Analysis ($\langle\Delta t\rangle$)**: Average time difference between consecutive events. If a negative time delta is detected (likely a timestamp sync error), the interval is skipped and logged to prevent statistical biases.
 * **Muon Rate**: The event frequency (in Hz). It is computed in two ways: based on **unique events** (by `EventID`, treating bundles as a single trigger) and based on total recorded muons (factoring in bundle multiplicity).
 * **Single vs Bundle Muons**: Total count and percentage of multiple-track events (more than one muon per `EventID`). *Note: Without a valid `TrackID`, bundle-related metrics are bypassed.*
 * **Impact Parameter & Edge Cuts**: Calculation of the shortest distance between the detector's center and the extrapolated muon trajectory. Events running too close to the detector boundaries are counted as *edge events*, leading to the computation of a cleaner **Rate after edge cut**.
@@ -181,10 +192,9 @@ A heavy focus of this software version is data matching between the standard *Wp
 ---
 
 ## 🔮 Future Updates
-1. **Error Bars**: Implement strict statistical uncertainties into rate trend plots.
-2. **Physics Interpretation**: Perform deeper studies on the high-charge distribution tails uncovered during WP/CD event matching.
-3. **Output Management**: Decouple the modified/merged RUN plot generation into separated sub-directories to prevent cluttering standard analysis output.
-4. **Merging Optimization**: Expand and refine the exact spatial and time-coincidence algorithms beyond RUN 4049 for the entire dataset.
+1. **Physics Interpretation**: Perform deeper studies on the high-charge distribution tails uncovered during WP/CD event matching.
+2. **Output Management**: Decouple the modified/merged RUN plot generation into separated sub-directories to prevent cluttering standard analysis output.
+3. **Merging Optimization**: Expand and refine the exact spatial and time-coincidence algorithms beyond RUN 4049 for the entire dataset.
 
 ---
 
